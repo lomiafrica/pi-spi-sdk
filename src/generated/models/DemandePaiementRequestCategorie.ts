@@ -10,7 +10,7 @@
  *
  */
 export enum DemandePaiementRequestCategorie {
-    _500 = '500',
-    _521 = '521',
-    _401 = '401',
+  _500 = '500',
+  _521 = '521',
+  _401 = '401',
 }

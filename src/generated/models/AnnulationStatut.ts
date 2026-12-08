@@ -10,8 +10,8 @@
  *
  */
 export enum AnnulationStatut {
-    INITIE = 'INITIE',
-    ENVOYE = 'ENVOYE',
-    IRREVOCABLE = 'IRREVOCABLE',
-    REJETE = 'REJETE',
+  INITIE = 'INITIE',
+  ENVOYE = 'ENVOYE',
+  IRREVOCABLE = 'IRREVOCABLE',
+  REJETE = 'REJETE',
 }

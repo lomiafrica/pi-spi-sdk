@@ -12,5 +12,6 @@ import type { PaiementAnnulationReponseRequestRejeter } from './PaiementAnnulati
  * - `decision: false` : Refuse la demande d'annulation
  *
  */
-export type PaiementAnnulationReponseRequest = (PaiementAnnulationReponseRequestAccepter | PaiementAnnulationReponseRequestRejeter);
-
+export type PaiementAnnulationReponseRequest =
+  | PaiementAnnulationReponseRequestAccepter
+  | PaiementAnnulationReponseRequestRejeter;

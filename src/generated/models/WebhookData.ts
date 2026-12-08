@@ -3,11 +3,10 @@
 /* tslint:disable */
 /* eslint-disable */
 import type { WebhookCreationRequest } from './WebhookCreationRequest';
-export type WebhookData = ({
-    id?: string;
-    /**
-     * Date et heure d'enregistrement du webhook. Conforme à la RFC ISO 8601
-     */
-    dateCreation?: string;
-} & WebhookCreationRequest);
-
+export type WebhookData = {
+  id?: string;
+  /**
+   * Date et heure d'enregistrement du webhook. Conforme à la RFC ISO 8601
+   */
+  dateCreation?: string;
+} & WebhookCreationRequest;

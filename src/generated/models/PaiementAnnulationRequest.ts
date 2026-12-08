@@ -4,6 +4,5 @@
 /* eslint-disable */
 import type { PaiementAnnulationMotif } from './PaiementAnnulationMotif';
 export type PaiementAnnulationRequest = {
-    raison: PaiementAnnulationMotif;
+  raison: PaiementAnnulationMotif;
 };
-

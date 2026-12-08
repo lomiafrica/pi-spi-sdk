@@ -6,9 +6,8 @@
  * Confirmation du paiement en masse
  */
 export type PaiementEnMasseConfirmationRequestAccepter = {
-    /**
-     * La décision à `true` indique la confirmation du paiement en masse.
-     */
-    decision: boolean;
+  /**
+   * La décision à `true` indique la confirmation du paiement en masse.
+   */
+  decision: boolean;
 };
-

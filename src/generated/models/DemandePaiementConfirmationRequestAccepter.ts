@@ -6,9 +6,8 @@
  * Confirmation de la demande de paiement
  */
 export type DemandePaiementConfirmationRequestAccepter = {
-    /**
-     * La décision à `true` indique la confirmation de la demande de paiement.
-     */
-    decision: boolean;
+  /**
+   * La décision à `true` indique la confirmation de la demande de paiement.
+   */
+  decision: boolean;
 };
-

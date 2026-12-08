@@ -13,9 +13,9 @@
  *
  */
 export enum PaiementAnnulationMotif {
-    AC03 = 'AC03',
-    AM09 = 'AM09',
-    SVNR = 'SVNR',
-    DUPL = 'DUPL',
-    FRAD = 'FRAD',
+  AC03 = 'AC03',
+  AM09 = 'AM09',
+  SVNR = 'SVNR',
+  DUPL = 'DUPL',
+  FRAD = 'FRAD',
 }

@@ -6,9 +6,8 @@
  * Annulation du paiement
  */
 export type PaiementImmediatConfirmationRequestRejeter = {
-    /**
-     * La décision  à `false`  indique l'annulation du paiement.
-     */
-    decision: boolean;
+  /**
+   * La décision  à `false`  indique l'annulation du paiement.
+   */
+  decision: boolean;
 };
-

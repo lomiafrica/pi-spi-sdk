@@ -5,7 +5,6 @@
 import type { ListeMeta } from './ListeMeta';
 import type { Paiement } from './Paiement';
 export type PaiementListe = {
-    data?: Array<Paiement>;
-    meta?: ListeMeta;
+  data?: Array<Paiement>;
+  meta?: ListeMeta;
 };
-

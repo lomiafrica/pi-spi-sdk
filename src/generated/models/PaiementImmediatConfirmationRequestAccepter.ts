@@ -6,9 +6,8 @@
  * Confirmation du paiement immédiat
  */
 export type PaiementImmediatConfirmationRequestAccepter = {
-    /**
-     * La décision à `true` indique la confirmation du paiement.
-     */
-    decision: boolean;
+  /**
+   * La décision à `true` indique la confirmation du paiement.
+   */
+  decision: boolean;
 };
-

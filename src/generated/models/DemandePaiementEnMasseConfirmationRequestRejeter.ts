@@ -6,9 +6,8 @@
  * Annulation de la demande de paiement en masse
  */
 export type DemandePaiementEnMasseConfirmationRequestRejeter = {
-    /**
-     * La décision à `false` indique l'annulation de la demande de paiement en masse.
-     */
-    decision: boolean;
+  /**
+   * La décision à `false` indique l'annulation de la demande de paiement en masse.
+   */
+  decision: boolean;
 };
-

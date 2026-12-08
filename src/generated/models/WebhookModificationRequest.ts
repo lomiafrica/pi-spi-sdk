@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type WebhookModificationRequest = {
-    callbackUrl?: string;
-    alias?: string;
+  callbackUrl?: string;
+  alias?: string;
 };
-

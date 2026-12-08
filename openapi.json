@@ -65,37 +65,23 @@
   "x-tagGroups": [
     {
       "name": "Gestion des comptes",
-      "tags": [
-        "Alias",
-        "Comptes"
-      ]
+      "tags": ["Alias", "Comptes"]
     },
     {
       "name": "Notifications",
-      "tags": [
-        "Notification"
-      ]
+      "tags": ["Notification"]
     },
     {
       "name": "Demandes de paiement",
-      "tags": [
-        "DemandesDePaiement",
-        "DemandesDePaiementEnMasse"
-      ]
+      "tags": ["DemandesDePaiement", "DemandesDePaiementEnMasse"]
     },
     {
       "name": "Paiements",
-      "tags": [
-        "PaiementImmediat",
-        "PaiementEnMasse"
-      ]
+      "tags": ["PaiementImmediat", "PaiementEnMasse"]
     },
     {
       "name": "Retours de fonds",
-      "tags": [
-        "RetoursdeFonds",
-        "DemandeAnnulation"
-      ]
+      "tags": ["RetoursdeFonds", "DemandeAnnulation"]
     }
   ],
   "paths": {
@@ -112,16 +98,12 @@
         }
       ],
       "get": {
-        "tags": [
-          "Comptes"
-        ],
+        "tags": ["Comptes"],
         "summary": "Détails d'un compte",
         "description": "Cet endpoint permet au client de consulter à tout moment les informations détaillées relatives à un compte spécifique.\n\nLes informations retournées incluent :\n- Le type de compte (compte courant, épargne, etc.)\n- Le numéro du compte\n- La date d'ouverture du compte\n- Le solde actuel du compte\n- Le statut du compte (ouvert, bloqué ou clôturé)\n- L'indicateur de pré-confirmation pour les opérations\n\nCette consultation permet au client business de surveiller l'état de ses comptes en temps réel et de prendre des décisions éclairées concernant ses opérations financières.\n",
         "security": [
           {
-            "OAuth2": [
-              "compte.read"
-            ]
+            "OAuth2": ["compte.read"]
           }
         ],
         "operationId": "compteSoldeConsulter",
@@ -158,16 +140,12 @@
     },
     "/comptes/transactions": {
       "post": {
-        "tags": [
-          "Comptes"
-        ],
+        "tags": ["Comptes"],
         "summary": "Transfert intra-comptes",
         "operationId": "compteTransfertIntraCreer",
         "security": [
           {
-            "OAuth2": [
-              "compte.write"
-            ]
+            "OAuth2": ["compte.write"]
           }
         ],
         "description": "Le transfert intra-comptes est un transfert de fonds entre deux comptes détenus par la même entité juridique et domiciliés au sein de la même institution financière. Le compte source (débiteur/payeur) et le compte destination (créditeur/bénéficiaire) appartiennent donc au même client.\n",
@@ -242,16 +220,12 @@
         }
       },
       "get": {
-        "tags": [
-          "Comptes"
-        ],
+        "tags": ["Comptes"],
         "summary": "Lister les transferts intra-comptes",
         "operationId": "compteTransfertIntraLister",
         "security": [
           {
-            "OAuth2": [
-              "compte.read"
-            ]
+            "OAuth2": ["compte.read"]
           }
         ],
         "parameters": [
@@ -383,15 +357,11 @@
         }
       ],
       "post": {
-        "tags": [
-          "Alias"
-        ],
+        "tags": ["Alias"],
         "summary": "Créer un alias",
         "security": [
           {
-            "OAuth2": [
-              "alias.write"
-            ]
+            "OAuth2": ["alias.write"]
           }
         ],
         "description": "Le répertoire des alias de compte permet de créer les types d'alias suivants :\n- Une adresse de paiement, codifiée par SHID: cet alias est obtenu par génération d'une clé aléatoire unique sur 36 positions par le système.\n- Un identifiant de compte marchand, codifié par MCOD: ce type d'alias est prévu pour supporter les paiements par code USSD.\n- Un numéro de téléphone mobile, codifié par MBNO.\n\nLes types d'alias qu'on peut créer dépendent du type de client. \nLes clients de type P (particuliers, personnes physiques) peuvent créer des alias de types MBNO et SHID. \nLes clients de types C, B, et G (commerçants ou entreprises individuelles, entreprises, entités gouvernementales) peuvent créer des alias de types SHID et MCOD.\n\nUn client business peut créer plusieurs alias pour un compte donné.\nUne limite de 20 alias par compte est fixée par défaut. Cette limite peut être augmentée selon les besoins du client.\n",
@@ -467,15 +437,11 @@
         }
       },
       "get": {
-        "tags": [
-          "Alias"
-        ],
+        "tags": ["Alias"],
         "summary": "Lister les alias",
         "security": [
           {
-            "OAuth2": [
-              "alias.read"
-            ]
+            "OAuth2": ["alias.read"]
           }
         ],
         "description": "Ce point de terminaison permet de consulter la liste des alias d'un compte.\n",
@@ -525,15 +491,11 @@
         }
       ],
       "delete": {
-        "tags": [
-          "Alias"
-        ],
+        "tags": ["Alias"],
         "summary": "Supprimer un alias",
         "security": [
           {
-            "OAuth2": [
-              "alias.delete"
-            ]
+            "OAuth2": ["alias.delete"]
           }
         ],
         "description": "Le client peut supprimer à tout moment un alias de compte.\n",
@@ -559,15 +521,11 @@
     },
     "/webhooks": {
       "post": {
-        "tags": [
-          "Notification"
-        ],
+        "tags": ["Notification"],
         "summary": "Créer un lien de rappel.",
         "security": [
           {
-            "OAuth2": [
-              "webhook.write"
-            ]
+            "OAuth2": ["webhook.write"]
           }
         ],
         "operationId": "webhookCreer",
@@ -648,9 +606,7 @@
                     "description": "Type de contenu de la requête",
                     "schema": {
                       "type": "string",
-                      "enum": [
-                        "application/json"
-                      ],
+                      "enum": ["application/json"],
                       "example": "application/json"
                     }
                   }
@@ -714,16 +670,12 @@
         }
       },
       "get": {
-        "tags": [
-          "Notification"
-        ],
+        "tags": ["Notification"],
         "summary": "Lister les webhooks",
         "operationId": "webhookLister",
         "security": [
           {
-            "OAuth2": [
-              "webhook.read"
-            ]
+            "OAuth2": ["webhook.read"]
           }
         ],
         "description": "Endpoint pour lister les webhooks\n",
@@ -771,16 +723,12 @@
         }
       ],
       "put": {
-        "tags": [
-          "Notification"
-        ],
+        "tags": ["Notification"],
         "summary": "Modifier un Webhook",
         "operationId": "webhookModifier",
         "security": [
           {
-            "OAuth2": [
-              "webhook.write"
-            ]
+            "OAuth2": ["webhook.write"]
           }
         ],
         "description": "Endpoint pour la modification d'un webhook.\n",
@@ -810,16 +758,12 @@
         }
       },
       "delete": {
-        "tags": [
-          "Notification"
-        ],
+        "tags": ["Notification"],
         "summary": "Supprimer un Webhook",
         "operationId": "webhookSupprimer",
         "security": [
           {
-            "OAuth2": [
-              "webhook.delete"
-            ]
+            "OAuth2": ["webhook.delete"]
           }
         ],
         "description": "Endpoint pour la suppression d'un webhook.\n",
@@ -839,16 +783,12 @@
         }
       },
       "get": {
-        "tags": [
-          "Notification"
-        ],
+        "tags": ["Notification"],
         "summary": "Recuperer un webhook",
         "operationId": "webhookConsulter",
         "security": [
           {
-            "OAuth2": [
-              "webhook.read"
-            ]
+            "OAuth2": ["webhook.read"]
           }
         ],
         "description": "Endpoint pour la consultation des informations d'un Webhook",
@@ -877,15 +817,11 @@
     },
     "/demandes-paiements": {
       "post": {
-        "tags": [
-          "DemandesDePaiement"
-        ],
+        "tags": ["DemandesDePaiement"],
         "summary": "Envoyer une demande",
         "security": [
           {
-            "OAuth2": [
-              "demande_paiement.write"
-            ]
+            "OAuth2": ["demande_paiement.write"]
           }
         ],
         "description": "Ce point de terminaison permet d'envoyer une demande de paiement.\n\nLe business peut définir le champ `confirmation` à `true` pour demander une validation en deux étapes : le PSP retournera d'abord le résultat de la recherche d'alias (avec le nom et le pays du payeur), puis attendra une confirmation explicite avant d'envoyer la demande de paiement au payeur via l'endpoint `PUT /demandes-paiements/{txId}/confirmations`.\n\nSi le champ `confirmation` n'est pas défini ou est à `false`, le système envoie directement la demande de paiement au payeur.\n\n**Timeout de confirmation** : Si le business demande une validation en deux étapes , il dispose de **24 heures** pour confirmer ou annuler. Passé ce délai, la demande expire automatiquement.\n",
@@ -1015,12 +951,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": [
-                "INITIE",
-                "ENVOYE",
-                "IRREVOCABLE",
-                "REJETE"
-              ],
+              "enum": ["INITIE", "ENVOYE", "IRREVOCABLE", "REJETE"],
               "title": "Statut de la demande de paiement"
             }
           },
@@ -1030,12 +961,7 @@
             "schema": {
               "type": "string",
               "title": "Categorie de la demande",
-              "enum": [
-                "631",
-                "500",
-                "521",
-                "401"
-              ]
+              "enum": ["631", "500", "521", "401"]
             }
           },
           {
@@ -1146,15 +1072,11 @@
             "$ref": "#/components/parameters/Champs"
           }
         ],
-        "tags": [
-          "DemandesDePaiement"
-        ],
+        "tags": ["DemandesDePaiement"],
         "summary": "Lister les demandes",
         "security": [
           {
-            "OAuth2": [
-              "demande_paiement.read"
-            ]
+            "OAuth2": ["demande_paiement.read"]
           }
         ],
         "description": "Ce point de terminaison permet de lister les demandes de paiements effectuées par le client.",
@@ -1200,15 +1122,11 @@
         }
       ],
       "get": {
-        "tags": [
-          "DemandesDePaiement"
-        ],
+        "tags": ["DemandesDePaiement"],
         "summary": "Consulter une demande",
         "security": [
           {
-            "OAuth2": [
-              "demande_paiement.read"
-            ]
+            "OAuth2": ["demande_paiement.read"]
           }
         ],
         "description": "Cet point de terminaison permet de consulter les details d'une demande de paiement.\n",
@@ -1266,15 +1184,11 @@
         }
       ],
       "put": {
-        "tags": [
-          "DemandesDePaiement"
-        ],
+        "tags": ["DemandesDePaiement"],
         "summary": "Confirmer la demande",
         "security": [
           {
-            "OAuth2": [
-              "demande_paiement.write"
-            ]
+            "OAuth2": ["demande_paiement.write"]
           }
         ],
         "description": "Ce point de terminaison permet d'envoyer la confirmation de l'envoi d'une demande de paiement.\n\nLe client business confirme oui ou non si le PSP peut envoyer la demande au payeur après vérification des informations d'identification (nom et pays du payeur).\n\n**Idempotence** : Cet endpoint est idempotent.\n- Premier appel avec `decision: true` → Envoie la demande, retourne `200 OK {statut: \"ENVOYE\"}`\n- Appels suivants avec `decision: true` → Retourne `200 OK` avec l'état actuel (ENVOYE, IRREVOCABLE, ou REJETE) - idempotent\n- Premier appel avec `decision: false` → Annule, retourne `200 OK {statut: \"ANNULE\"}`\n- Appels suivants avec `decision: false` → Retourne `200 OK {statut: \"ANNULE\"}` (idempotent)\n- `decision: true` après `decision: false` → Retourne `403 Forbidden` (déjà annulé)\n- `decision: false` après `decision: true` → Retourne `403 Forbidden` (déjà confirmé)\n\n**Timeout** : La confirmation doit être envoyée dans les **24 heures** suivant la création de la demande. Passé ce délai, la demande expire automatiquement et ne peut plus être confirmée.\n\n**Changement de décision** : Une fois une décision prise, elle est définitive. Impossible de confirmer après avoir annulé, et vice-versa.\n",
@@ -1384,15 +1298,11 @@
         }
       ],
       "post": {
-        "tags": [
-          "DemandesDePaiement"
-        ],
+        "tags": ["DemandesDePaiement"],
         "summary": "Accepter ou rejeter la demande",
         "security": [
           {
-            "OAuth2": [
-              "demande_paiement_reponse.write"
-            ]
+            "OAuth2": ["demande_paiement_reponse.write"]
           }
         ],
         "description": "Ce point de terminaison permet au client d'accepter ou de rejeter une demande de paiement reçue.",
@@ -1455,15 +1365,11 @@
     },
     "/demandes-paiements-groupes": {
       "post": {
-        "tags": [
-          "DemandesDePaiementEnMasse"
-        ],
+        "tags": ["DemandesDePaiementEnMasse"],
         "summary": "Envoyer une demande de paiement en masse",
         "security": [
           {
-            "OAuth2": [
-              "demande_paiement_groupe.write"
-            ]
+            "OAuth2": ["demande_paiement_groupe.write"]
           }
         ],
         "description": "Ce point de terminaison permet au client business d'envoyer plusieurs demandes de paiement à la fois.\n\nLa catégorie des demandes de paiement en masse est toujours `401` (Autres demandes de paiement de facture).\n\n**Traitement asynchrone :** La création retourne immédiatement `202 Accepted`. Le traitement des transactions se fait de manière asynchrone.\n\n**Sans confirmation (`confirmation: false` ou non spécifié) :**\n- Les transactions sont créées et validées (unicité des txId)\n- Les demandes de paiement sont envoyées directement aux payeurs\n- Les transactions avec txId dupliqué sont automatiquement rejetées avec le code `DU03`\n- Les transactions avec alias de payeur invalide sont automatiquement rejetées avec le code `BE23`\n\n**Avec confirmation (`confirmation: true`) :**\n- Les transactions sont créées et validées (unicité des txId + recherche d'alias des payeurs)\n- Les transactions avec alias de payeur invalide sont rejetées avec le code `BE23`\n- Les transactions avec txId dupliqué sont rejetées avec le code `DU03`\n- Les transactions valides passent à l'état `INITIE` avec les noms et pays des payeurs\n- Le business dispose d'un **délai adaptatif** pour confirmer ou annuler via `PUT /demandes-paiements-groupes/{instructionId}/confirmations` :\n  - **1 à 500 transactions** : 24 heures\n  - **501 à 1000 transactions** : 48 heures\n  - **Plus de 1000 transactions** : 72 heures\n- Lors de la confirmation, seules les transactions `INITIE` sont envoyées (les transactions `REJETE` sont automatiquement exclues)\n- Passé le délai, la demande expire automatiquement\n\n**Consultation des détails :**\n- Statut global du bulk : `GET /demandes-paiements-groupes/{instructionId}`\n- Liste de toutes les transactions : `GET /demandes-paiements?instructionId={instructionId}`\n- Seulement les rejetées (validation) : `GET /demandes-paiements?instructionId={instructionId}&statut=REJETE`\n- Seulement les valides (avec noms/pays des payeurs) : `GET /demandes-paiements?instructionId={instructionId}&statut=INITIE`\n\n**Convention de nommage des instructionId (important) :**\n\nL'`instructionId` doit être **unique** pour chaque création de bulk. Pour faciliter le suivi métier, nous recommandons la convention suivante :\n\n```\n<IDENTIFIANT_METIER>-<NUMERO_TENTATIVE>\n```\n\n**Exemples :**\n- Première tentative : `FACTURES-2025-01-1` (factures de janvier 2025, tentative 1)\n- Deuxième tentative : `FACTURES-2025-01-2` (corrections après échecs)\n- Troisième tentative : `FACTURES-2025-01-3` (nouvelles corrections)\n\n**Avantages :**\n- ✅ Chaque bulk a un statut indépendant (INITIE, CONFIRME, ANNULE)\n- ✅ Traçabilité claire des tentatives successives\n- ✅ Possibilité de filtrer par identifiant métier : `GET /demandes-paiements?instructionId[beginsWith]=FACTURES-2025-01`\n- ✅ Respect de l'unicité de l'instructionId\n",
@@ -1558,15 +1464,11 @@
         }
       ],
       "get": {
-        "tags": [
-          "DemandesDePaiementEnMasse"
-        ],
+        "tags": ["DemandesDePaiementEnMasse"],
         "summary": "Détails d'une demande de paiement en masse",
         "security": [
           {
-            "OAuth2": [
-              "demande_paiement_groupe.read"
-            ]
+            "OAuth2": ["demande_paiement_groupe.read"]
           }
         ],
         "description": "Ce point de terminaison permet de consulter les détails d'une demande de paiement en masse.\n\n**Statut du bulk :**\n- `INITIE` : Créée avec confirmation demandée, en attente de confirmation\n- `CONFIRME` : Confirmée par le business (si confirmation demandée) ou en cours de traitement (si sans confirmation)\n- `ANNULE` : Annulée par le business avant confirmation (seulement si confirmation demandée)\n\n**Note :** \n- Si créée **avec confirmation** (`confirmation: true`) : Le statut évolue de `INITIE` → `CONFIRME` ou `ANNULE`\n- Si créée **sans confirmation** (`confirmation: false`) : Le statut est directement `CONFIRME` (aucune action requise du business)\n\n**Vérification de fin de validation (important pour confirmation) :**\n\nLorsque `confirmation: true`, la validation des transactions se fait de manière asynchrone. \nPour savoir si la validation est terminée et que vous pouvez confirmer, vérifiez que :\n\n```\ntransactionsInitiees + transactionsRejetees = transactionsTotal\n```\n\n- Si égalité → Validation terminée, vous pouvez confirmer ✅\n- Si inégalité → Validation en cours, attendez encore (consultez à nouveau plus tard) ⏳\n\nLe détail de chaque transaction se consulte via `GET /demandes-paiements?txId={txId}`.\n\n**Consultation des transactions individuelles :**  \nPour obtenir la liste détaillée des transactions (avec noms des payeurs, codes d'erreur, etc.), utilisez :\n- Toutes les transactions : `GET /demandes-paiements?instructionId={instructionId}`\n- Seulement les rejetées : `GET /demandes-paiements?instructionId={instructionId}&statut=REJETE`\n- Seulement les réussies : `GET /demandes-paiements?instructionId={instructionId}&statut=IRREVOCABLE`\n",
@@ -1621,15 +1523,11 @@
         }
       ],
       "put": {
-        "tags": [
-          "DemandesDePaiementEnMasse"
-        ],
+        "tags": ["DemandesDePaiementEnMasse"],
         "summary": "Confirmer la demande de paiement en masse",
         "security": [
           {
-            "OAuth2": [
-              "demande_paiement_groupe.write"
-            ]
+            "OAuth2": ["demande_paiement_groupe.write"]
           }
         ],
         "description": "Ce point de terminaison permet de confirmer ou d'annuler une demande de paiement en masse créée avec `confirmation: true`.\n\n**Processus de vérification :**\n1. Après la création (`POST /demandes-paiements-groupes`), le participant valide toutes les transactions (unicité des txId + recherche d'alias des payeurs)\n2. Les transactions invalides sont automatiquement rejetées (`statut: REJETE`) avec codes `BE23` (alias invalide) ou `DU03` (txId dupliqué)\n3. Les transactions valides passent à l'état `INITIE` avec les noms et pays des payeurs\n4. Le business consulte via `GET /demandes-paiements-groupes/{instructionId}` pour vérifier la progression de la validation\n5. **La validation (unicité des txId + recherche d'alias) est terminée quand** : `transactionsInitiees + transactionsRejetees = transactionsTotal`\n6. Le business peut alors confirmer ou annuler l'envoi des demandes de paiement\n\n**Important :** La confirmation n'est possible que lorsque la validation de toutes les transactions est terminée. \nSi le business tente de confirmer pendant que la validation est en cours, une erreur 403 sera retournée avec la progression actuelle.\n\n**Comportement de la confirmation :**\n- `decision: true` → Le système envoie **automatiquement SEULEMENT** les demandes de paiement pour les transactions avec `statut: INITIE`\n- Les transactions `REJETE` (erreurs de validation) sont **automatiquement exclues** (pas besoin de les lister)\n- Le statut du bulk passe de `INITIE` à `CONFIRME`\n\n**Idempotence** : Cet endpoint est idempotent.\n- Premier appel avec `decision: true` → Envoie les demandes, retourne `200 OK {statut: \"CONFIRME\"}`\n- Appels suivants avec `decision: true` → Retourne `200 OK {statut: \"CONFIRME\"}` (idempotent, ne relance pas)\n- Premier appel avec `decision: false` → Annule, retourne `200 OK {statut: \"ANNULE\"}`\n- Appels suivants avec `decision: false` → Retourne `200 OK {statut: \"ANNULE\"}` (idempotent)\n- `decision: true` après `decision: false` → Retourne `403 Forbidden` (déjà annulé)\n- `decision: false` après `decision: true` → Retourne `403 Forbidden` (déjà confirmé)\n\n**Timeout adaptatif** : Le délai pour confirmer dépend automatiquement du nombre de transactions :\n- **1 à 500 transactions** : 24 heures\n- **501 à 1000 transactions** : 48 heures\n- **Plus de 1000 transactions** : 72 heures\n\nPassé ce délai, la demande expire automatiquement et ne peut plus être confirmée. Le délai exact est indiqué dans le champ `dateExpiration` retourné par `GET /demandes-paiements-groupes/{instructionId}`.\n\n**Changement de décision** : Une fois une décision prise, elle est définitive. Impossible de confirmer après avoir annulé, et vice-versa.\n",
@@ -1743,15 +1641,11 @@
     },
     "/paiements": {
       "post": {
-        "tags": [
-          "PaiementImmediat"
-        ],
+        "tags": ["PaiementImmediat"],
         "summary": "Envoyer un paiement",
         "security": [
           {
-            "OAuth2": [
-              "paiement.write"
-            ]
+            "OAuth2": ["paiement.write"]
           }
         ],
         "description": "Ce point de terminaison permet au business d'effectuer des paiements.\n\nLe destinataire du paiement est identifié par son alias de compte.\n\nLe business peut définir le champ `confirmation` à `true` pour demander une validation en deux étapes : le PSP retournera d'abord le résultat de la recherche d'alias (avec le nom et le pays du bénéficiaire), puis attendra une confirmation explicite avant d'exécuter le paiement via l'endpoint `PUT /paiements/{txId}/confirmations`.\n\n**Timeout de confirmation** : Si le business demande une confirmation, il dispose de **24 heures** pour confirmer. Passé ce délai, la demande expire automatiquement.\n",
@@ -1830,15 +1724,11 @@
         }
       },
       "get": {
-        "tags": [
-          "PaiementImmediat"
-        ],
+        "tags": ["PaiementImmediat"],
         "summary": "Lister les paiements",
         "security": [
           {
-            "OAuth2": [
-              "paiement.read"
-            ]
+            "OAuth2": ["paiement.read"]
           }
         ],
         "description": "Ce point de terminaison permet de lister les paiements effectués par le client.",
@@ -1901,12 +1791,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": [
-                "INITIE",
-                "ENVOYE",
-                "IRREVOCABLE",
-                "REJETE"
-              ],
+              "enum": ["INITIE", "ENVOYE", "IRREVOCABLE", "REJETE"],
               "title": "Statut du paiement"
             }
           },
@@ -1916,17 +1801,7 @@
             "schema": {
               "type": "string",
               "title": "Catégorie de paiement / Canal de paiement",
-              "enum": [
-                "631",
-                "000",
-                "400",
-                "733",
-                "300",
-                "999",
-                "500",
-                "521",
-                "401"
-              ],
+              "enum": ["631", "000", "400", "733", "300", "999", "500", "521", "401"],
               "description": "La catégorie du paiement / Canal de paiement\n- `631` Demande de paiement provenant d'un particulier\n- `000` Paiement par QR Code Statique\n- `400` Paiement par QR Code Dynamique\n- `733` Ordre de paiement via l'API Business\n- `300` Via le canal USSD\n- `999` Ordre de transfert bancaire\n- `500` Demande de Paiement sur site \n- `521` Demande de Paiement e-commerce \n- `401` Autres demandes de paiement de facture\n"
             }
           },
@@ -2085,15 +1960,11 @@
         }
       ],
       "get": {
-        "tags": [
-          "PaiementImmediat"
-        ],
+        "tags": ["PaiementImmediat"],
         "summary": "Détails d'un paiement",
         "security": [
           {
-            "OAuth2": [
-              "paiement.read"
-            ]
+            "OAuth2": ["paiement.read"]
           }
         ],
         "description": "Cet point de terminaison permet de consulter les details d'un paiement.\n",
@@ -2148,15 +2019,11 @@
         }
       ],
       "put": {
-        "tags": [
-          "PaiementImmediat"
-        ],
+        "tags": ["PaiementImmediat"],
         "summary": "Confirmer le paiement",
         "security": [
           {
-            "OAuth2": [
-              "paiement.write"
-            ]
+            "OAuth2": ["paiement.write"]
           }
         ],
         "description": "Ce point de terminaison permet d'envoyer la confirmation de l'envoi d'un paiement immédiat \naprès vérification du nom et du pays du bénéficiaire.\n\n**Idempotence** : Cet endpoint est idempotent.\n- Premier appel avec `decision: true` → Lance le paiement, retourne `200 OK {statut: \"ENVOYE\"}`\n- Appels suivants avec `decision: true` → Retourne `200 OK` avec l'état actuel (ENVOYE, IRREVOCABLE, ou REJETE) - idempotent\n- Premier appel avec `decision: false` → Annule, retourne `200 OK {statut: \"ANNULE\"}`\n- Appels suivants avec `decision: false` → Retourne `200 OK {statut: \"ANNULE\"}` (idempotent)\n- `decision: true` après `decision: false` → Retourne `403 Forbidden` (déjà annulé)\n- `decision: false` après `decision: true` → Retourne `403 Forbidden` (déjà confirmé)\n\n**Timeout** : La confirmation doit être envoyée dans les **24 heures** suivant la création de la demande. Passé ce délai, la demande expire automatiquement et ne peut plus être confirmée.\n\n**Changement de décision** : Une fois une décision prise, elle est définitive. Impossible de confirmer après avoir annulé, et vice-versa.\n",
@@ -2269,15 +2136,11 @@
         }
       ],
       "get": {
-        "tags": [
-          "PaiementImmediat"
-        ],
+        "tags": ["PaiementImmediat"],
         "summary": "Vérifier un paiement",
         "security": [
           {
-            "OAuth2": [
-              "paiement.read"
-            ]
+            "OAuth2": ["paiement.read"]
           }
         ],
         "description": "Ce point de terminaison permet de vérifier la réception d’un paiement à partir de l’`end2endId`.\n\nDans certains cas, le **client business** peut ne pas avoir reçu la notification de paiement.  \nLe **client payeur** peut alors lui communiquer l’`end2endId` afin qu’il puisse vérifier manuellement le statut du paiement.\n\nLe **participant** doit, dans ce cas, vérifier dans sa base de données et s'il ne trouve pas le paiement, il doit interroger l’endpoint de PI-SPI permettant de **récupérer le statut d’un paiement**,  puis **retourner ce statut** dans sa réponse.\n\nLe statut retourné doit être soit :\n- `IRREVOCABLE` (paiement irrévocable), ou\n- `REJETE` (paiement rejeté).\n\nUn transfert **ne peut pas** être signalé comme « en cours de traitement » dans ce contexte.\n\n⚠️ **Remarques :**\n- La vérification ne doit concerner que les paiements réalisés depuis **moins de 3 mois (90 jours)** afin de garantir la disponibilité de la réponse.\n- La garantie de réponse n’est assurée qu’à partir de **20 secondes après l’envoi du transfert**.\n",
@@ -2330,15 +2193,11 @@
     },
     "/paiements-groupes": {
       "post": {
-        "tags": [
-          "PaiementEnMasse"
-        ],
+        "tags": ["PaiementEnMasse"],
         "summary": "Envoyer un paiement en masse",
         "security": [
           {
-            "OAuth2": [
-              "paiement_groupe.write"
-            ]
+            "OAuth2": ["paiement_groupe.write"]
           }
         ],
         "description": "Ce point de terminaison permet au client d'envoyer des paiements en masse.\n\n**Traitement asynchrone :** La création d'un paiement en masse retourne immédiatement `202 Accepted`. Le traitement des transactions se fait de manière asynchrone.\n\n**Sans confirmation (`confirmation: false` ou non spécifié) :**\n- Les transactions sont créées et validées (unicité des txId)\n- Les paiements sont exécutés directement\n- Les transactions invalides (txId dupliqué) sont automatiquement rejetées avec le code `DU03`\n- Le business peut suivre la progression via `GET /paiements-groupes/{instructionId}` et `GET /paiements?instructionId={instructionId}`\n\n**Avec confirmation (`confirmation: true`) :**\n- Les transactions sont créées et validées (unicité des txId + recherche d'alias)\n- Les transactions avec alias invalide sont automatiquement rejetées avec le code `BE23`\n- Les transactions avec txId dupliqué sont rejetées avec le code `DU03`\n- Les transactions valides passent à l'état `INITIE` et peuvent être consultées via `GET /paiements?instructionId={instructionId}&statut=INITIE`\n- Le business dispose d'un **délai adaptatif** pour confirmer ou annuler via `PUT /paiements-groupes/{instructionId}/confirmations` :\n  - **1 à 500 transactions** : 24 heures\n  - **501 à 1000 transactions** : 48 heures\n  - **Plus de 1000 transactions** : 72 heures\n- Lors de la confirmation, seules les transactions `INITIE` sont envoyées (les transactions `REJETE` sont automatiquement exclues)\n- Passé le délai, la demande expire automatiquement\n\n**Consultation des détails :**\n- Statut global du bulk : `GET /paiements-groupes/{instructionId}`\n- Liste de toutes les transactions : `GET /paiements?instructionId={instructionId}`\n- Seulement les rejetées (validation) : `GET /paiements?instructionId={instructionId}&statut=REJETE`\n- Seulement les valides (avec noms/pays) : `GET /paiements?instructionId={instructionId}&statut=INITIE`\n\n**Convention de nommage des instructionId (important) :**\n\nL'`instructionId` doit être **unique** pour chaque création de bulk. Pour faciliter le suivi métier, nous recommandons la convention suivante :\n\n```\n<IDENTIFIANT_METIER>-<NUMERO_TENTATIVE>\n```\n\n**Exemples :**\n- Première tentative : `SALAIRES-2025-01-1` (salaires de janvier 2025, tentative 1)\n- Deuxième tentative : `SALAIRES-2025-01-2` (corrections après échecs)\n- Troisième tentative : `SALAIRES-2025-01-3` (nouvelles corrections)\n\n**Avantages :**\n- ✅ Chaque bulk a un statut indépendant (INITIE, CONFIRME, ANNULE)\n- ✅ Traçabilité claire des tentatives successives\n- ✅ Possibilité de filtrer par identifiant métier : `GET /paiements?instructionId[beginsWith]=SALAIRES-2025-01`\n- ✅ Respect de l'unicité de l'instructionId\n",
@@ -2433,15 +2292,11 @@
         }
       ],
       "get": {
-        "tags": [
-          "PaiementEnMasse"
-        ],
+        "tags": ["PaiementEnMasse"],
         "summary": "Détails d'un paiement en masse",
         "security": [
           {
-            "OAuth2": [
-              "paiement_groupe.read"
-            ]
+            "OAuth2": ["paiement_groupe.read"]
           }
         ],
         "description": "Ce point de terminaison permet de consulter les détails d'un paiement en masse.\n\n**Statut du bulk :**\n- `INITIE` : Créé avec confirmation demandée, en attente de confirmation\n- `CONFIRME` : Confirmé par le business (si confirmation demandée) ou en cours de traitement (si sans confirmation)\n- `ANNULE` : Annulé par le business avant confirmation (seulement si confirmation demandée)\n\n**Note :** \n- Si créé **avec confirmation** (`confirmation: true`) : Le statut évolue de `INITIE` → `CONFIRME` ou `ANNULE`\n- Si créé **sans confirmation** (`confirmation: false`) : Le statut est directement `CONFIRME` (aucune action requise du business)\n\n**Vérification de fin de validation (important pour confirmation) :**\n\nLorsque `confirmation: true`, la validation des transactions se fait de manière asynchrone. \nPour savoir si la validation est terminée et si vous pouvez confirmer, vérifiez que :\n\n```\ntransactionsInitiees + transactionsRejetees = transactionsTotal\n```\n\n- Si égalité → Validation terminée, vous pouvez confirmer ✅\n- Si inégalité → Validation en cours, attendez encore (consultez à nouveau dans quelques secondes) ⏳\n\nLa progression détaillée de chaque transaction se consulte via `GET /paiements?txId={txId}`.\n\n**Consultation des transactions individuelles :**  \nPour obtenir la liste détaillée des transactions (avec noms des bénéficiaires, codes d'erreur, etc.), utilisez :\n- Toutes les transactions : `GET /paiements?instructionId={instructionId}`\n- Seulement les rejetées : `GET /paiements?instructionId={instructionId}&statut=REJETE`\n- Seulement les réussies : `GET /paiements?instructionId={instructionId}&statut=IRREVOCABLE`\n",
@@ -2496,15 +2351,11 @@
         }
       ],
       "put": {
-        "tags": [
-          "PaiementEnMasse"
-        ],
+        "tags": ["PaiementEnMasse"],
         "summary": "Confirmer le paiement en masse",
         "security": [
           {
-            "OAuth2": [
-              "paiement_groupe.write"
-            ]
+            "OAuth2": ["paiement_groupe.write"]
           }
         ],
         "description": "Ce point de terminaison permet de confirmer ou d'annuler un paiement en masse créé avec `confirmation: true`.\n\n**Processus de vérification :**\n1. Après la création (`POST /paiements-groupes`), le participant valide asynchronement toutes les transactions (unicité des txId + recherche d'alias)\n2. Les transactions invalides sont automatiquement rejetées (`statut: REJETE`) avec codes `BE23` (alias invalide) ou `DU03` (txId dupliqué)\n3. Les transactions valides passent à l'état `INITIE` avec les noms et pays des bénéficiaires\n4. Le business consulte via `GET /paiements-groupes/{instructionId}` pour vérifier la progression de la validation\n5. **La validation est terminée quand** : `transactionsInitiees + transactionsRejetees = transactionsTotal`\n6. Le business peut alors confirmer ou annuler\n\n**Important :** La confirmation n'est possible que lorsque la validation de toutes les transactions est terminée. \nSi le business tente de confirmer pendant que la validation est en cours, une erreur 403 sera retournée avec la progression actuelle.\n\n**Comportement de la confirmation :**\n- `decision: true` → Le système envoie **automatiquement SEULEMENT** les transactions avec `statut: INITIE`\n- Les transactions `REJETE` (erreurs de validation) sont **automatiquement exclues** (pas besoin de les lister)\n- Le statut du bulk passe de `INITIE` à `CONFIRME`\n\n**Idempotence** : Cet endpoint est idempotent.\n- Premier appel avec `decision: true` → Lance les paiements, retourne `200 OK {statut: \"CONFIRME\"}`\n- Appels suivants avec `decision: true` → Retourne `200 OK {statut: \"CONFIRME\"}` (idempotent, ne relance pas)\n- Premier appel avec `decision: false` → Annule, retourne `200 OK {statut: \"ANNULE\"}`\n- Appels suivants avec `decision: false` → Retourne `200 OK {statut: \"ANNULE\"}` (idempotent)\n- `decision: true` après `decision: false` → Retourne `403 Forbidden` (déjà annulé)\n- `decision: false` après `decision: true` → Retourne `403 Forbidden` (déjà confirmé)\n\n**Timeout adaptatif** : Le délai pour confirmer dépend automatiquement du nombre de transactions :\n- **1 à 500 transactions** : 24 heures\n- **501 à 1000 transactions** : 48 heures\n- **Plus de 1000 transactions** : 72 heures\n\nPassé ce délai, la demande expire automatiquement et ne peut plus être confirmée. Le délai exact est indiqué dans le champ `dateExpiration` retourné par `GET /paiements-groupes/{instructionId}`.\n\n**Changement de décision** : Une fois une décision prise, elle est définitive. Impossible de confirmer après avoir annulé, et vice-versa.\n",
@@ -2629,15 +2480,11 @@
         }
       ],
       "put": {
-        "tags": [
-          "RetoursdeFonds"
-        ],
+        "tags": ["RetoursdeFonds"],
         "summary": "Retourner les fonds",
         "security": [
           {
-            "OAuth2": [
-              "retour_fonds.write"
-            ]
+            "OAuth2": ["retour_fonds.write"]
           }
         ],
         "description": "Ce point de terminaison permet au business de retourner les fonds d'un paiement reçu.\n\n**Idempotence** : Cet endpoint est idempotent. Plusieurs appels avec le même `end2endId` produiront le même résultat.\nSi le retour de fonds a déjà été envoyé et irrévocable, le champ `retourStatut` de la réponse sera `IRREVOCABLE`.\nSi le retour de fonds a été envoyé et rejeté, le retour de fonds sera envoyé à nouveau.\nSi le retour de fonds est en cours d'envoi, le champ `retourStatut` de la réponse sera `INITIE`.\n\n**Notifications webhook** : Après envoi du retour de fonds, si le business a souscrit au service de webhook, il recevra :\n- Une notification `RETOUR_ENVOYE` en cas de succès du retour de fonds\n- Une notification `RETOUR_REJETE` en cas de rejet de la demande\n\n**Vérification du statut** : Pour obtenir le statut d'un retour de fonds envoyé, vous pouvez invoquer l'endpoint `GET /paiements/{end2endId}` et le champ `retourStatut` de la réponse indiquera l'état du retour de fonds.\n",
@@ -2739,15 +2586,11 @@
         }
       ],
       "post": {
-        "tags": [
-          "DemandeAnnulation"
-        ],
+        "tags": ["DemandeAnnulation"],
         "summary": "Demander l'annulation d'un paiement",
         "security": [
           {
-            "OAuth2": [
-              "demande_annulation.write"
-            ]
+            "OAuth2": ["demande_annulation.write"]
           }
         ],
         "description": "Ce point de terminaison permet de demander l'annulation d'un paiement envoyé.\n\nÀ l'acceptation de la demande d'annulation, le payé effectue un retour de fonds et le business recevra une notification `RETOUR_RECU` s'il a souscrit au service de webhook.\n\nSi le payé refuse la demande d'annulation, le business recevra une notification `ANNULATION_REJETE`.\n\n**Note importante sur l'idempotence :**\n\nCet endpoint utilise **POST (pas PUT)** car chaque appel envoie une **nouvelle demande d'annulation** au PSP bénéficiaire. \n\n**Comportement :**\n- Premier appel → Nouvelle demande d'annulation envoyée\n- Deuxième appel → **Nouvelle demande d'annulation envoyée** (pas idempotent)\n- Troisième appel → **Nouvelle demande d'annulation envoyée**\n\n**Cas d'usage :**\n- La première demande a été refusée, vous réessayez\n- Vous voulez relancer une demande en attente\n- Vous avez de nouvelles informations justifiant l'annulation\n",
@@ -2891,15 +2734,11 @@
         }
       ],
       "put": {
-        "tags": [
-          "DemandeAnnulation"
-        ],
+        "tags": ["DemandeAnnulation"],
         "summary": "Répondre à une demande d'annulation",
         "security": [
           {
-            "OAuth2": [
-              "demande_annulation_reponse.write"
-            ]
+            "OAuth2": ["demande_annulation_reponse.write"]
           }
         ],
         "description": "Ce point de terminaison permet au business de répondre à une demande d'annulation de paiement.\n\nLe business peut accepter ou refuser la demande d'annulation :\n- `decision: true` : Accepte la demande d'annulation (le business effectuera un retour de fonds)\n- `decision: false` : Refuse la demande d'annulation\n\n**Idempotence** : Cet endpoint est idempotent.\n- Premier appel avec `decision: true` → Accepte la demande, retourne `200 OK {statut: \"ACCEPTEE\"}`\n- Appels suivants avec `decision: true` → Retourne `200 OK` avec l'état actuel - idempotent\n- Premier appel avec `decision: false` → Refuse la demande, retourne `200 OK {statut: \"REJETEE\"}`\n- Appels suivants avec `decision: false` → Retourne `200 OK {statut: \"REJETEE\"}` (idempotent)\n- `decision: true` après `decision: false` → Retourne `403 Forbidden` (déjà refusée)\n- `decision: false` après `decision: true` → Retourne `403 Forbidden` (déjà acceptée)\n",
@@ -3101,11 +2940,7 @@
           },
           "statut": {
             "type": "string",
-            "enum": [
-              "OUVERT",
-              "BLOQUE",
-              "CLOTURE"
-            ],
+            "enum": ["OUVERT", "BLOQUE", "CLOTURE"],
             "description": "Le statut actuel du compte.\n\nStatuts disponibles :\n\n- **OUVERT** : Le compte est actif et opérationnel. Toutes les opérations sont autorisées.\n- **BLOQUE** : Le compte est temporairement bloqué. Aucune opération n'est autorisée.\n- **CLOTURE** : Le compte est fermé définitivement. Aucune opération n'est possible.\n"
           },
           "preConfirmation": {
@@ -3180,16 +3015,12 @@
           },
           "statut": {
             "type": "string",
-            "enum": [
-              "INITIE"
-            ],
+            "enum": ["INITIE"],
             "description": "- `INITIE` Le transfert est en cours de traitement\n- `IRREVOCABLE` Le tranfert à été effectué avec succès\n- `REJETE` Le tranfert à été rejeté\n"
           },
           "statutRaison": {
             "type": "string",
-            "enum": [
-              "SOLDE_INSUFFISANT"
-            ],
+            "enum": ["SOLDE_INSUFFISANT"],
             "description": "Raisons du rejet d'un tranfert':\n- SOLDE_INSUFFISANT le solde du compte debiteur est insuffisant pour effectuer l'opération.\n- COMPTE_BLOQUE le compte debiteur ou le compte crediteur est bloqué\n- COMPTE_CLOTURE le compte debiteur ou le compte crediteur est cloturé\n"
           },
           "end2endId": {
@@ -3207,14 +3038,7 @@
             "description": "Date d'irrévocabilité du transfert de fonds: date et heure à laquelle le transfert à été irrévocable\n"
           }
         },
-        "required": [
-          "txId",
-          "montant",
-          "payeurNumero",
-          "payeNumero",
-          "statut",
-          "dateEnvoi"
-        ]
+        "required": ["txId", "montant", "payeurNumero", "payeNumero", "statut", "dateEnvoi"]
       },
       "CompteOperationListe": {
         "type": "object",
@@ -3271,12 +3095,7 @@
                 "description": "Le numéro de compte du payé. Requis si `payeAlias` n'est pas fourni."
               }
             },
-            "required": [
-              "payeurNumero",
-              "payeNumero",
-              "txId",
-              "montant"
-            ]
+            "required": ["payeurNumero", "payeNumero", "txId", "montant"]
           },
           {
             "title": "En utilisant les alias de compte",
@@ -3302,12 +3121,7 @@
                 "description": "L'alias du compte du payé. Requis si `payeNumero` n'est pas fourni."
               }
             },
-            "required": [
-              "payeurAlias",
-              "payeAlias",
-              "txId",
-              "montant"
-            ]
+            "required": ["payeurAlias", "payeAlias", "txId", "montant"]
           }
         ],
         "additionalProperties": false
@@ -3322,9 +3136,7 @@
             "properties": {
               "statut": {
                 "type": "string",
-                "enum": [
-                  "INITIE"
-                ],
+                "enum": ["INITIE"],
                 "description": "- `INITIE` Le transfert est en cours de traitement\n- `IRREVOCABLE` Le tranfert à été effectué avec succès\n"
               },
               "end2endId": {
@@ -3418,9 +3230,7 @@
           }
         },
         "additionalProperties": false,
-        "required": [
-          "type"
-        ]
+        "required": ["type"]
       },
       "WebhooksEvents": {
         "type": "string",
@@ -3461,9 +3271,7 @@
             }
           }
         },
-        "required": [
-          "callbackUrl"
-        ]
+        "required": ["callbackUrl"]
       },
       "WebhookCreationResponse": {
         "type": "object",
@@ -3496,10 +3304,7 @@
       },
       "WebhookList": {
         "type": "object",
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "properties": {
           "data": {
             "type": "array",
@@ -3510,9 +3315,7 @@
           },
           "meta": {
             "type": "object",
-            "required": [
-              "total"
-            ],
+            "required": ["total"],
             "properties": {
               "total": {
                 "type": "integer",
@@ -3593,20 +3396,11 @@
             "maxLength": 35
           }
         },
-        "required": [
-          "evCode",
-          "evDate",
-          "txId",
-          "end2endId",
-          "montant"
-        ]
+        "required": ["evCode", "evDate", "txId", "end2endId", "montant"]
       },
       "WebhookEventsList": {
         "type": "object",
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "properties": {
           "data": {
             "type": "array",
@@ -3617,9 +3411,7 @@
           },
           "meta": {
             "type": "object",
-            "required": [
-              "total"
-            ],
+            "required": ["total"],
             "properties": {
               "total": {
                 "type": "integer",
@@ -3665,9 +3457,7 @@
                 "description": "URL de callback"
               }
             },
-            "required": [
-              "callbackUrl"
-            ]
+            "required": ["callbackUrl"]
           },
           {
             "title": "Modifier l'alias de compte lié au webhook",
@@ -3677,9 +3467,7 @@
                 "description": "Alias de compte"
               }
             },
-            "required": [
-              "alias"
-            ]
+            "required": ["alias"]
           },
           {
             "title": "Modifier les événements liés au webhook",
@@ -3692,9 +3480,7 @@
                 }
               }
             },
-            "required": [
-              "events"
-            ]
+            "required": ["events"]
           }
         ]
       },
@@ -3755,12 +3541,7 @@
           },
           "categorie": {
             "type": "string",
-            "enum": [
-              "631",
-              "500",
-              "521",
-              "401"
-            ],
+            "enum": ["631", "500", "521", "401"],
             "description": "Categorie de la demande de paiement"
           },
           "payeAlias": {
@@ -3830,12 +3611,7 @@
           },
           "statut": {
             "type": "string",
-            "enum": [
-              "INITIE",
-              "ENVOYE",
-              "IRREVOCABLE",
-              "REJETE"
-            ],
+            "enum": ["INITIE", "ENVOYE", "IRREVOCABLE", "REJETE"],
             "description": "- `INITIE` si la confirmation du client est attendue suite à la recherche d'alias\n- `ENVOYE` si les validations sont concluantes et que le PSP a envoyé la demande\n- `IRREVOCABLE` si le payeur a accepté la demande\n- `REJETE` si le payeur rejette la demande\n"
           },
           "statutRaison": {
@@ -3900,10 +3676,7 @@
       },
       "DemandePaiementListe": {
         "type": "object",
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "properties": {
           "data": {
             "type": "array",
@@ -3984,13 +3757,7 @@
             "$ref": "#/components/schemas/RefDocType"
           }
         },
-        "required": [
-          "txId",
-          "confirmation",
-          "payeurAlias",
-          "payeAlias",
-          "montant"
-        ]
+        "required": ["txId", "confirmation", "payeurAlias", "payeAlias", "montant"]
       },
       "DemandePaiementRequest": {
         "oneOf": [
@@ -4003,14 +3770,10 @@
                 "properties": {
                   "categorie": {
                     "type": "string",
-                    "enum": [
-                      "500"
-                    ]
+                    "enum": ["500"]
                   }
                 },
-                "required": [
-                  "categorie"
-                ]
+                "required": ["categorie"]
               },
               {
                 "$ref": "#/components/schemas/DemandePaiementRequestBase"
@@ -4026,9 +3789,7 @@
                 "properties": {
                   "categorie": {
                     "type": "string",
-                    "enum": [
-                      "500"
-                    ]
+                    "enum": ["500"]
                   },
                   "montantAchat": {
                     "type": "number",
@@ -4043,12 +3804,7 @@
                     "description": "Frais de retrait"
                   }
                 },
-                "required": [
-                  "categorie",
-                  "montantAchat",
-                  "montantRetrait",
-                  "montantFrais"
-                ]
+                "required": ["categorie", "montantAchat", "montantRetrait", "montantFrais"]
               },
               {
                 "$ref": "#/components/schemas/DemandePaiementRequestBase"
@@ -4064,9 +3820,7 @@
                 "properties": {
                   "categorie": {
                     "type": "string",
-                    "enum": [
-                      "500"
-                    ]
+                    "enum": ["500"]
                   },
                   "montantRetrait": {
                     "type": "number",
@@ -4077,11 +3831,7 @@
                     "description": "Frais de retrait"
                   }
                 },
-                "required": [
-                  "categorie",
-                  "montantRetrait",
-                  "montantFrais"
-                ]
+                "required": ["categorie", "montantRetrait", "montantFrais"]
               },
               {
                 "$ref": "#/components/schemas/DemandePaiementRequestBase"
@@ -4097,15 +3847,11 @@
                 "properties": {
                   "categorie": {
                     "type": "string",
-                    "enum": [
-                      "500"
-                    ]
+                    "enum": ["500"]
                   },
                   "debitDiffere": {
                     "type": "boolean",
-                    "enum": [
-                      true
-                    ],
+                    "enum": [true],
                     "description": "Indique que le paiement est différé (Acheter maintenant, payer plus tard)"
                   },
                   "remise": {
@@ -4114,9 +3860,7 @@
                     "oneOf": [
                       {
                         "title": "Remise par montant",
-                        "required": [
-                          "montant"
-                        ],
+                        "required": ["montant"],
                         "properties": {
                           "montant": {
                             "type": "number",
@@ -4126,15 +3870,11 @@
                       },
                       {
                         "title": "Remise par taux",
-                        "required": [
-                          "taux"
-                        ],
+                        "required": ["taux"],
                         "properties": {
                           "taux": {
                             "type": "number",
-                            "enum": [
-                              1
-                            ],
+                            "enum": [1],
                             "description": "Taux de remise (1%)"
                           }
                         }
@@ -4142,11 +3882,7 @@
                     ]
                   }
                 },
-                "required": [
-                  "categorie",
-                  "debitDiffere",
-                  "remise"
-                ]
+                "required": ["categorie", "debitDiffere", "remise"]
               },
               {
                 "$ref": "#/components/schemas/DemandePaiementRequestBase"
@@ -4162,9 +3898,7 @@
                 "properties": {
                   "categorie": {
                     "type": "string",
-                    "enum": [
-                      "521"
-                    ]
+                    "enum": ["521"]
                   },
                   "dateLimitePaiement": {
                     "type": "string",
@@ -4172,10 +3906,7 @@
                     "description": "Date limite de paiement (2 minutes après création)"
                   }
                 },
-                "required": [
-                  "categorie",
-                  "dateLimitePaiement"
-                ]
+                "required": ["categorie", "dateLimitePaiement"]
               },
               {
                 "$ref": "#/components/schemas/DemandePaiementRequestBase"
@@ -4191,15 +3922,11 @@
                 "properties": {
                   "categorie": {
                     "type": "string",
-                    "enum": [
-                      "521"
-                    ]
+                    "enum": ["521"]
                   },
                   "debitDiffere": {
                     "type": "boolean",
-                    "enum": [
-                      true
-                    ],
+                    "enum": [true],
                     "description": "Indique que le paiement est différé"
                   },
                   "remise": {
@@ -4217,23 +3944,15 @@
                     },
                     "oneOf": [
                       {
-                        "required": [
-                          "montant"
-                        ]
+                        "required": ["montant"]
                       },
                       {
-                        "required": [
-                          "taux"
-                        ]
+                        "required": ["taux"]
                       }
                     ]
                   }
                 },
-                "required": [
-                  "categorie",
-                  "debitDiffere",
-                  "remise"
-                ]
+                "required": ["categorie", "debitDiffere", "remise"]
               },
               {
                 "$ref": "#/components/schemas/DemandePaiementRequestBase"
@@ -4249,9 +3968,7 @@
                 "properties": {
                   "categorie": {
                     "type": "string",
-                    "enum": [
-                      "401"
-                    ]
+                    "enum": ["401"]
                   },
                   "dateLimitePaiement": {
                     "type": "string",
@@ -4264,10 +3981,7 @@
                     "description": "Date limite de réponse"
                   }
                 },
-                "required": [
-                  "categorie",
-                  "dateLimitePaiement"
-                ]
+                "required": ["categorie", "dateLimitePaiement"]
               },
               {
                 "$ref": "#/components/schemas/DemandePaiementRequestBase"
@@ -4283,9 +3997,7 @@
                 "properties": {
                   "categorie": {
                     "type": "string",
-                    "enum": [
-                      "401"
-                    ]
+                    "enum": ["401"]
                   },
                   "dateLimitePaiement": {
                     "type": "string",
@@ -4303,9 +4015,7 @@
                     "oneOf": [
                       {
                         "title": "Remise par montant",
-                        "required": [
-                          "montant"
-                        ],
+                        "required": ["montant"],
                         "properties": {
                           "montant": {
                             "type": "number",
@@ -4315,9 +4025,7 @@
                       },
                       {
                         "title": "Remise par taux",
-                        "required": [
-                          "taux"
-                        ],
+                        "required": ["taux"],
                         "properties": {
                           "taux": {
                             "type": "number"
@@ -4327,12 +4035,7 @@
                     ]
                   }
                 },
-                "required": [
-                  "categorie",
-                  "dateLimitePaiement",
-                  "dateLimiteReponse",
-                  "remise"
-                ]
+                "required": ["categorie", "dateLimitePaiement", "dateLimiteReponse", "remise"]
               },
               {
                 "$ref": "#/components/schemas/DemandePaiementRequestBase"
@@ -4343,21 +4046,12 @@
       },
       "DemandePaiementRequestCategorie": {
         "type": "string",
-        "enum": [
-          "500",
-          "521",
-          "401"
-        ],
+        "enum": ["500", "521", "401"],
         "description": "Catégorie de la demande de paiement\n- `500` Demande de Paiement marchand sur site \n- `521` Demande de Paiement e-commerce immédiat\n- `401` Autres demandes de paiement de facture\n"
       },
       "DemandePaiementStatut": {
         "type": "string",
-        "enum": [
-          "INITIE",
-          "ENVOYE",
-          "IRREVOCABLE",
-          "REJETE"
-        ],
+        "enum": ["INITIE", "ENVOYE", "IRREVOCABLE", "REJETE"],
         "description": "- `INITIE` si la confirmation du client est attendue suite à la recherche d'alias\n- `ENVOYE` si les validations sont concluantes et que le PSP a envoyé la demande\n- `IRREVOCABLE` si le payeur a accepté la demande\n- `REJETE` si le payeur rejette la demande\n"
       },
       "DemandePaiementReponse": {
@@ -4427,14 +4121,10 @@
             "additionalProperties": false,
             "oneOf": [
               {
-                "required": [
-                  "montant"
-                ]
+                "required": ["montant"]
               },
               {
-                "required": [
-                  "taux"
-                ]
+                "required": ["taux"]
               }
             ]
           },
@@ -4500,12 +4190,7 @@
           },
           "categorie": {
             "type": "string",
-            "enum": [
-              "631",
-              "500",
-              "521",
-              "401"
-            ],
+            "enum": ["631", "500", "521", "401"],
             "description": "Categorie de la demande de paiement"
           },
           "payeAlias": {
@@ -4575,12 +4260,7 @@
           },
           "statut": {
             "type": "string",
-            "enum": [
-              "INITIE",
-              "ENVOYE",
-              "IRREVOCABLE",
-              "REJETE"
-            ],
+            "enum": ["INITIE", "ENVOYE", "IRREVOCABLE", "REJETE"],
             "description": "- `INITIE` si la confirmation du client est attendue suite à la recherche d'alias, \n- `ENVOYE` si les validations sont concluantes et que le PSP a envoyé la demande\n- `IRREVOCABLE` si le payeur a accepté la demande\n- `REJETE` si le payeur rejète la demande\n"
           },
           "statutRaison": {
@@ -4636,34 +4316,26 @@
         "properties": {
           "decision": {
             "type": "boolean",
-            "enum": [
-              true
-            ],
+            "enum": [true],
             "description": "La décision à `true` indique la confirmation de la demande de paiement."
           }
         },
         "additionalProperties": false,
         "description": "Confirmation de la demande de paiement",
-        "required": [
-          "decision"
-        ]
+        "required": ["decision"]
       },
       "DemandePaiementConfirmationRequestRejeter": {
         "type": "object",
         "properties": {
           "decision": {
             "type": "boolean",
-            "enum": [
-              false
-            ],
+            "enum": [false],
             "description": "La décision  à `false`  indique l'annulation de la demande de paiement."
           }
         },
         "additionalProperties": false,
         "description": "Annulation de la demande de paiement",
-        "required": [
-          "decision"
-        ]
+        "required": ["decision"]
       },
       "DemandePaiementConfirmationRequest": {
         "type": "object",
@@ -4678,12 +4350,7 @@
       },
       "DemandePaiementConfirmationAnnulationRaison": {
         "type": "string",
-        "enum": [
-          "ERREUR_ALIAS",
-          "ERREUR_MONTANT",
-          "ERREUR_TXID",
-          "PAYEUR_INCONNU"
-        ],
+        "enum": ["ERREUR_ALIAS", "ERREUR_MONTANT", "ERREUR_TXID", "PAYEUR_INCONNU"],
         "description": "Raisons de l'annulation ou du rejet de la demande de paiement:\n- ERREUR_ALIAS le client s'est trompé sur l'alias\n- ERREUR_MONTANT le client s'est trompé sur le montant\n- ERREUR_TXID le client s'est trompé sur le txId\n- PAYEUR_INCONNU les informations du client payeur retournées suite à la recherche d'alias ne sont pas ceux attendues par le client.\n"
       },
       "DemandePaiementConfirmationReponse": {
@@ -4696,10 +4363,7 @@
             "properties": {
               "statut": {
                 "type": "string",
-                "enum": [
-                  "ENVOYE",
-                  "ANNULE"
-                ],
+                "enum": ["ENVOYE", "ANNULE"],
                 "description": "- `ENVOYE` si les validations sont concluantes et que le PSP a envoyé la demande\n- `ANNULE` si la demande n'est pas envoye pour une raison\n"
               },
               "statutRaison": {
@@ -4736,15 +4400,11 @@
             "properties": {
               "decision": {
                 "type": "boolean",
-                "enum": [
-                  true
-                ],
+                "enum": [true],
                 "description": "La décision à `true` indique l'acception de la demande de paiement."
               }
             },
-            "required": [
-              "decision"
-            ]
+            "required": ["decision"]
           },
           {
             "title": "Rejet",
@@ -4752,26 +4412,15 @@
             "properties": {
               "decision": {
                 "type": "boolean",
-                "enum": [
-                  false
-                ],
+                "enum": [false],
                 "description": "La décision à `false` indique le rejet de la demande de paiement."
               },
               "raison": {
                 "type": "string",
-                "enum": [
-                  "BE05",
-                  "AM09",
-                  "APAR",
-                  "RR07",
-                  "FR01"
-                ]
+                "enum": ["BE05", "AM09", "APAR", "RR07", "FR01"]
               }
             },
-            "required": [
-              "decision",
-              "raison"
-            ]
+            "required": ["decision", "raison"]
           }
         ]
       },
@@ -4826,9 +4475,7 @@
                   "oneOf": [
                     {
                       "title": "Remise par montant",
-                      "required": [
-                        "montant"
-                      ],
+                      "required": ["montant"],
                       "properties": {
                         "montant": {
                           "type": "number",
@@ -4838,9 +4485,7 @@
                     },
                     {
                       "title": "Remise par taux",
-                      "required": [
-                        "taux"
-                      ],
+                      "required": ["taux"],
                       "properties": {
                         "taux": {
                           "type": "number"
@@ -4873,23 +4518,13 @@
                   "$ref": "#/components/schemas/RefDocType"
                 }
               },
-              "required": [
-                "payeurAlias",
-                "txId",
-                "montant",
-                "dateLimitePaiement"
-              ],
+              "required": ["payeurAlias", "txId", "montant", "dateLimitePaiement"],
               "additionalProperties": false
             }
           }
         },
         "additionalProperties": false,
-        "required": [
-          "instructionId",
-          "categorie",
-          "payeAlias",
-          "transactions"
-        ]
+        "required": ["instructionId", "categorie", "payeAlias", "transactions"]
       },
       "DemandePaiementEnMasseStatutReponse": {
         "type": "object",
@@ -4900,11 +4535,7 @@
           },
           "statut": {
             "type": "string",
-            "enum": [
-              "INITIE",
-              "CONFIRME",
-              "ANNULE"
-            ],
+            "enum": ["INITIE", "CONFIRME", "ANNULE"],
             "description": "Statut global de la demande de paiement en masse:\n- `INITIE`: Créée avec confirmation demandée, en attente de confirmation\n- `CONFIRME`: Confirmée par le business ( pour savoir si le traitement est terminé, vérifiez que `transactionsIrrevocables + transactionsRejetees = transactionsTotal`)\n- `ANNULE`: Annulée par le business \n\n**Évolution selon le mode de création :**\n- Si créée **avec confirmation** (`confirmation: true`) : `INITIE` → `CONFIRME` (après PUT /confirmations) ou `ANNULE`\n- Si créée **sans confirmation** (`confirmation: false`) : Directement `CONFIRME` (aucune action requise du business)\n"
           },
           "dateExpiration": {
@@ -4949,34 +4580,26 @@
         "properties": {
           "decision": {
             "type": "boolean",
-            "enum": [
-              true
-            ],
+            "enum": [true],
             "description": "La décision à `true` indique la confirmation de la demande de paiement en masse."
           }
         },
         "additionalProperties": false,
         "description": "Confirmation de la demande de paiement en masse",
-        "required": [
-          "decision"
-        ]
+        "required": ["decision"]
       },
       "DemandePaiementEnMasseConfirmationRequestRejeter": {
         "type": "object",
         "properties": {
           "decision": {
             "type": "boolean",
-            "enum": [
-              false
-            ],
+            "enum": [false],
             "description": "La décision à `false` indique l'annulation de la demande de paiement en masse."
           }
         },
         "additionalProperties": false,
         "description": "Annulation de la demande de paiement en masse",
-        "required": [
-          "decision"
-        ]
+        "required": ["decision"]
       },
       "DemandePaiementEnMasseConfirmationRequest": {
         "type": "object",
@@ -5033,21 +4656,11 @@
           }
         },
         "additionalProperties": false,
-        "required": [
-          "txId",
-          "montant",
-          "payeAlias",
-          "payeurAlias"
-        ]
+        "required": ["txId", "montant", "payeAlias", "payeurAlias"]
       },
       "PaiementStatut": {
         "type": "string",
-        "enum": [
-          "INITIE",
-          "ENVOYE",
-          "IRREVOCABLE",
-          "REJETE"
-        ],
+        "enum": ["INITIE", "ENVOYE", "IRREVOCABLE", "REJETE"],
         "description": "- `INITIE` si la confirmation du client est attendue suite à la recherche d'alias\n- `ENVOYE` si les validations sont concluantes et que le PSP a envoyé la demande\n- `IRREVOCABLE` si le payeur a accepté la demande\n- `REJETE` si le payeur rejette la demande\n"
       },
       "PaiementStatutRaison": {
@@ -5082,62 +4695,28 @@
       },
       "RetourStatut": {
         "type": "string",
-        "enum": [
-          "INITIE",
-          "ENVOYE",
-          "IRREVOCABLE",
-          "REJETE"
-        ],
+        "enum": ["INITIE", "ENVOYE", "IRREVOCABLE", "REJETE"],
         "description": "- `INITIE` si l'envoi du retour de fonds est initié\n- `ENVOYE` si le participant a envoyé le retour de fonds\n- `IRREVOCABLE` lorsque le retour de fonds est irrévocable\n- `REJETE` Lorsque le retour de fonds est rejeté\n"
       },
       "RetourStatutRaison": {
         "type": "string",
         "description": "\n**Raisons de rejet ou d'echec des retours de fonds :**\n- **AB03** (Aborted Settlement Timeout) : Message en timeout lors du règlement.\n- **AB04** (Aborted Settlement Fatal Error) : Transaction rejetée à cause d'une erreur fatale.\n- **AC06** (Blocked Account) : Le compte spécifié est bloqué.\n- **AG10** (Agent Suspended) : Le participant payeur est désactivé.\n- **AG11** (Creditor Agent Suspended) : Le participant payé est désactivé.\n- **AM04** (Insufficient Funds) : Le solde de garantie du participant payé est insuffisant.\n- **AM09** (Wrong Amount) : Le montant du transfert est différent du montant attendu.\n- **FR01** (Fraud) : Rejeté pour suspicion de fraude.\n- **RR04** (Regulatory Reason) : Raison règlementaire, notamment lorsque le bénéficiaire figure dans une liste d'interdiction.\n",
-        "enum": [
-          "AB03",
-          "AB04",
-          "AC06",
-          "AG10",
-          "AG11",
-          "AM04",
-          "AM09",
-          "FR01",
-          "RR04"
-        ]
+        "enum": ["AB03", "AB04", "AC06", "AG10", "AG11", "AM04", "AM09", "FR01", "RR04"]
       },
       "AnnulationStatut": {
         "type": "string",
-        "enum": [
-          "INITIE",
-          "ENVOYE",
-          "IRREVOCABLE",
-          "REJETE"
-        ],
+        "enum": ["INITIE", "ENVOYE", "IRREVOCABLE", "REJETE"],
         "description": "- `INITIE` si la demande d'annulation est initiée\n- `ENVOYE` si la demande d'annulation est envoyée\n- `IRREVOCABLE` lorsque le retour de fonds est irrévocable\n- `REJETE` lorsque la demande d'annulation est rejetée\n"
       },
       "PaiementAnnulationMotif": {
         "type": "string",
         "description": "\n**Motifs d'annulation d'un paiement:**\n- **AC03** Erreur sur le destinataire\n- **AM09** Erreur sur le montant\n- **SVNR** Service non rendu\n- **DUPL** Transaction déjà payée\n- **FRAD** Suspicion de fraude\n",
-        "enum": [
-          "AC03",
-          "AM09",
-          "SVNR",
-          "DUPL",
-          "FRAD"
-        ]
+        "enum": ["AC03", "AM09", "SVNR", "DUPL", "FRAD"]
       },
       "PaiementAnnulationStatutRaison": {
         "type": "string",
         "description": "\n**Raisons de rejet ou d'echec des demandes d'annulation :**\n- **CUST** (Customer Decision) : Lorsque la demande d'annulation (camt.056) est rejetée par le client payé.\n- **AC04** (Closed Account Number) : Le numéro de compte spécifié a été clôturé dans les livres du participant payé\n- **ARDT** (Already Returned) : La transaction a déjà été annulée\n- **AG10** (Agent Suspended) : Le participant payeur est désactivé.\n- **AG11** (Creditor Agent Suspended) : Le participant payé est désactivé.\n- **FR01** (Fraud) : Rejeté pour suspicion de fraude.\n- **RR04** (Regulatory Reason) : Raison règlementaire, notamment lorsque le bénéficiaire figure dans une liste d'interdiction.\n",
-        "enum": [
-          "CUST",
-          "AC04",
-          "ARDT",
-          "AG10",
-          "AG11",
-          "FR01",
-          "RR04"
-        ]
+        "enum": ["CUST", "AC04", "ARDT", "AG10", "AG11", "FR01", "RR04"]
       },
       "Paiement": {
         "allOf": [
@@ -5149,9 +4728,7 @@
             "properties": {
               "confirmation": {
                 "type": "boolean",
-                "enum": [
-                  true
-                ],
+                "enum": [true],
                 "description": "Lorsque le PSP recoit la demande, il effectue une recherche d'alias en vue d'obtenir les informations de compte du client payé. \n\nL'attribut `confirmation` permet au client d'indiquer à son PSP si celui-ci doit lui retourner les resultats de la recherche d'alias pour confirmation:\n\n- La valeur `true` de la validation indique au PSP qu'il doit retourner le resultat de la recherche d'alias au client et attendre une validation avant d'effectuer le paiement.\n- La valeur `false` indique qu'une validation n'est pas requise pour la demande, de ce fait, le PSP transmet la demande à PI sans attendre la validation du client business.\n"
               },
               "payeNom": {
@@ -5180,17 +4757,7 @@
               },
               "categorie": {
                 "type": "string",
-                "enum": [
-                  "631",
-                  "000",
-                  "400",
-                  "733",
-                  "300",
-                  "999",
-                  "500",
-                  "521",
-                  "401"
-                ],
+                "enum": ["631", "000", "400", "733", "300", "999", "500", "521", "401"],
                 "description": "La catégorie du paiement / Canal de paiement\n- `631` Demande de paiement provenant d'un particulier\n- `000` Paiement par QR Code Statique\n- `400` Paiement par QR Code Dynamique\n- `733` Ordre de paiement via l'API Business\n- `300` Via le canal USSD\n- `999` Ordre de transfert bancaire\n- `500` Demande de Paiement sur site \n- `521` Demande de Paiement e-commerce \n- `401` Autres demandes de paiement de facture\n"
               },
               "statut": {
@@ -5325,16 +4892,12 @@
                 "properties": {
                   "confirmation": {
                     "type": "boolean",
-                    "enum": [
-                      true
-                    ],
+                    "enum": [true],
                     "description": "Lorsque le PSP recoit la demande, il effectue une recherche d'alias en vue d'obtenir les informations de compte du client payé. \n\nL'attribut `confirmation` permet au client d'indiquer à son PSP si celui-ci doit lui retourner les resultats de la recherche d'alias pour confirmation:\n\n- La valeur `true` de la validation indique au PSP qu'il doit retourner le resultat de la recherche d'alias au client et attendre une validation avant d'effectuer le paiement.\n- La valeur `false` indique qu'une validation n'est pas requise pour la demande, de ce fait, le PSP transmet la demande à PI sans attendre la validation du client business.\n"
                   }
                 },
                 "additionalProperties": false,
-                "required": [
-                  "confirmation"
-                ]
+                "required": ["confirmation"]
               }
             ]
           },
@@ -5350,16 +4913,12 @@
                 "properties": {
                   "confirmation": {
                     "type": "boolean",
-                    "enum": [
-                      false
-                    ],
+                    "enum": [false],
                     "description": "Lorsque le PSP recoit la demande, il effectue une recherche d'alias en vue d'obtenir les informations de compte du client payé. \n\nL'attribut `confirmation` permet au client d'indiquer à son PSP si celui-ci doit lui retourner les resultats de la recherche d'alias pour confirmation:\n\n- La valeur `true` de la validation indique au PSP qu'il doit retourner le resultat de la recherche d'alias au client et attendre une validation avant d'effectuer le paiement.\n- La valeur `false` indique qu'une validation n'est pas requise pour la demande, de ce fait, le PSP transmet la demande à PI sans attendre la validation du client business.\n"
                   }
                 },
                 "additionalProperties": false,
-                "required": [
-                  "confirmation"
-                ]
+                "required": ["confirmation"]
               }
             ]
           }
@@ -5379,16 +4938,12 @@
                 "properties": {
                   "statut": {
                     "type": "string",
-                    "enum": [
-                      "INITIE"
-                    ],
+                    "enum": ["INITIE"],
                     "default": "INITIE"
                   },
                   "confirmation": {
                     "type": "boolean",
-                    "enum": [
-                      true
-                    ]
+                    "enum": [true]
                   },
                   "payeNom": {
                     "type": "string",
@@ -5435,16 +4990,12 @@
                 "properties": {
                   "statut": {
                     "type": "string",
-                    "enum": [
-                      "ENVOYE"
-                    ],
+                    "enum": ["ENVOYE"],
                     "default": "ENVOYE"
                   },
                   "confirmation": {
                     "type": "boolean",
-                    "enum": [
-                      false
-                    ]
+                    "enum": [false]
                   },
                   "payeNom": {
                     "type": "string",
@@ -5502,9 +5053,7 @@
                 "properties": {
                   "statut": {
                     "type": "string",
-                    "enum": [
-                      "REJETE"
-                    ],
+                    "enum": ["REJETE"],
                     "default": "REJETE"
                   },
                   "statutRaison": {
@@ -5533,13 +5082,7 @@
                     "description": "Date à laquelle le paiement a été rejeté"
                   }
                 },
-                "required": [
-                  "statut",
-                  "statutRaison",
-                  "confirmation",
-                  "end2endId",
-                  "dateDemande"
-                ]
+                "required": ["statut", "statutRaison", "confirmation", "end2endId", "dateDemande"]
               }
             ]
           }
@@ -5550,34 +5093,26 @@
         "properties": {
           "decision": {
             "type": "boolean",
-            "enum": [
-              true
-            ],
+            "enum": [true],
             "description": "La décision à `true` indique la confirmation du paiement."
           }
         },
         "additionalProperties": false,
         "description": "Confirmation du paiement immédiat",
-        "required": [
-          "decision"
-        ]
+        "required": ["decision"]
       },
       "PaiementImmediatConfirmationRequestRejeter": {
         "type": "object",
         "properties": {
           "decision": {
             "type": "boolean",
-            "enum": [
-              false
-            ],
+            "enum": [false],
             "description": "La décision  à `false`  indique l'annulation du paiement."
           }
         },
         "additionalProperties": false,
         "description": "Annulation du paiement",
-        "required": [
-          "decision"
-        ]
+        "required": ["decision"]
       },
       "PaiementImmediatConfirmationRequest": {
         "type": "object",
@@ -5602,9 +5137,7 @@
             "properties": {
               "statut": {
                 "type": "string",
-                "enum": [
-                  "ENVOYE"
-                ]
+                "enum": ["ENVOYE"]
               },
               "end2endId": {
                 "type": "string",
@@ -5691,21 +5224,13 @@
                   "$ref": "#/components/schemas/RefDocType"
                 }
               },
-              "required": [
-                "payeAlias",
-                "txId",
-                "montant"
-              ],
+              "required": ["payeAlias", "txId", "montant"],
               "additionalProperties": false
             }
           }
         },
         "additionalProperties": false,
-        "required": [
-          "instructionId",
-          "payeurAlias",
-          "transactions"
-        ]
+        "required": ["instructionId", "payeurAlias", "transactions"]
       },
       "PaiementEnMasseReponseStatut": {
         "type": "object",
@@ -5716,11 +5241,7 @@
           },
           "statut": {
             "type": "string",
-            "enum": [
-              "INITIE",
-              "CONFIRME",
-              "ANNULE"
-            ],
+            "enum": ["INITIE", "CONFIRME", "ANNULE"],
             "description": "Statut global du paiement en masse:\n- `INITIE`: Créé avec confirmation demandée, en attente de confirmation\n- `CONFIRME`: Confirmé et en cours de traitement (ou traitement terminé)\n- `ANNULE`: Annulé par le business avant confirmation\n\n**Évolution selon le mode de création :**\n- Si créé **avec confirmation** (`confirmation: true`) : `INITIE` → `CONFIRME` (après PUT /confirmations) ou `ANNULE`\n- Si créé **sans confirmation** (`confirmation: false`) : Directement `CONFIRME` (aucune action requise du business)\n"
           },
           "dateExpiration": {
@@ -5765,34 +5286,26 @@
         "properties": {
           "decision": {
             "type": "boolean",
-            "enum": [
-              true
-            ],
+            "enum": [true],
             "description": "La décision à `true` indique la confirmation du paiement en masse."
           }
         },
         "additionalProperties": false,
         "description": "Confirmation du paiement en masse",
-        "required": [
-          "decision"
-        ]
+        "required": ["decision"]
       },
       "PaiementEnMasseConfirmationRequestRejeter": {
         "type": "object",
         "properties": {
           "decision": {
             "type": "boolean",
-            "enum": [
-              false
-            ],
+            "enum": [false],
             "description": "La décision à `false` indique l'annulation du paiement en masse."
           }
         },
         "additionalProperties": false,
         "description": "Annulation du paiement en masse",
-        "required": [
-          "decision"
-        ]
+        "required": ["decision"]
       },
       "PaiementEnMasseConfirmationRequest": {
         "type": "object",
@@ -5814,43 +5327,33 @@
             "$ref": "#/components/schemas/PaiementAnnulationMotif"
           }
         },
-        "required": [
-          "raison"
-        ]
+        "required": ["raison"]
       },
       "PaiementAnnulationReponseRequestAccepter": {
         "type": "object",
         "properties": {
           "decision": {
             "type": "boolean",
-            "enum": [
-              true
-            ],
+            "enum": [true],
             "description": "La décision à `true` indique l'acceptation de la demande d'annulation."
           }
         },
         "additionalProperties": false,
         "description": "Acceptation de la demande d'annulation",
-        "required": [
-          "decision"
-        ]
+        "required": ["decision"]
       },
       "PaiementAnnulationReponseRequestRejeter": {
         "type": "object",
         "properties": {
           "decision": {
             "type": "boolean",
-            "enum": [
-              false
-            ],
+            "enum": [false],
             "description": "La décision à `false` indique le refus de la demande d'annulation."
           }
         },
         "additionalProperties": false,
         "description": "Refus de la demande d'annulation",
-        "required": [
-          "decision"
-        ]
+        "required": ["decision"]
       },
       "PaiementAnnulationReponseRequest": {
         "oneOf": [
@@ -6079,29 +5582,19 @@
             {
               "id": "webhook-001",
               "callbackUrl": "https://business.example.com/api/notifications",
-              "events": [
-                "PAIEMENT_RECU",
-                "PAIEMENT_ENVOYE"
-              ],
+              "events": ["PAIEMENT_RECU", "PAIEMENT_ENVOYE"],
               "dateCreation": "2025-01-15T08:00:00Z"
             },
             {
               "id": "webhook-002",
               "callbackUrl": "https://business.example.com/api/notifications",
-              "events": [
-                "RTP_RECU",
-                "RTP_REJETE"
-              ],
+              "events": ["RTP_RECU", "RTP_REJETE"],
               "dateCreation": "2025-01-15T08:05:00Z"
             },
             {
               "id": "webhook-003",
               "callbackUrl": "https://business.example.com/api/notifications/retours",
-              "events": [
-                "RETOUR_ENVOYE",
-                "RETOUR_REJETE",
-                "RETOUR_RECU"
-              ],
+              "events": ["RETOUR_ENVOYE", "RETOUR_REJETE", "RETOUR_RECU"],
               "alias": "8b1b2499-3e50-435b-b757-ac7a83d8aa7f",
               "dateCreation": "2025-01-16T09:00:00Z"
             }
@@ -6128,10 +5621,7 @@
         "summary": "Un webhook pour recevoir les notifications sur les demandes de paiement",
         "value": {
           "callbackUrl": "https://businessmerchant.com/api/piz/webhooks/",
-          "events": [
-            "RTP_RECU",
-            "RTP_REJETE"
-          ]
+          "events": ["RTP_RECU", "RTP_REJETE"]
         }
       },
       "NotificationCreationWebhookPaiementRecu": {
@@ -6139,9 +5629,7 @@
         "value": {
           "callbackUrl": "https://businessmerchant.com/api/piz/webhooks/",
           "alias": "9b1b2499-3e50-435b-b757-ac7a83d8aa8c",
-          "events": [
-            "PAIEMENT_RECUE"
-          ]
+          "events": ["PAIEMENT_RECUE"]
         }
       },
       "NotificationCreationWebhookReponsePaiementRecu": {
@@ -6149,9 +5637,7 @@
         "value": {
           "id": "12345-7785-zrr5r5v-rf5v5f-r5ffc55a",
           "callbackUrl": "https://businessmerchant.com/api/piz/webhooks/",
-          "events": [
-            "PAIEMENT_RECUE"
-          ],
+          "events": ["PAIEMENT_RECUE"],
           "dateCreation": "2023-02-21T15:30:01.250Z",
           "secret": "xsk_9jETWMz1g1b37gCONjNp84t2KSSIU6rG"
         }

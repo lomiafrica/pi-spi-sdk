@@ -3,12 +3,11 @@
 /* tslint:disable */
 /* eslint-disable */
 export type CompteTransfertIntraRequest = {
-    txId: string;
-    montant: number;
-    motif?: string;
-    payeurNumero?: string;
-    payeNumero?: string;
-    payeurAlias?: string;
-    payeAlias?: string;
+  txId: string;
+  montant: number;
+  motif?: string;
+  payeurNumero?: string;
+  payeNumero?: string;
+  payeurAlias?: string;
+  payeAlias?: string;
 };
-

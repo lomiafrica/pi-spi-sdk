@@ -6,9 +6,8 @@
  * Acceptation de la demande d'annulation
  */
 export type PaiementAnnulationReponseRequestAccepter = {
-    /**
-     * La décision à `true` indique l'acceptation de la demande d'annulation.
-     */
-    decision: boolean;
+  /**
+   * La décision à `true` indique l'acceptation de la demande d'annulation.
+   */
+  decision: boolean;
 };
-

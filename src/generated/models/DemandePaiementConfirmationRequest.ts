@@ -4,5 +4,6 @@
 /* eslint-disable */
 import type { DemandePaiementConfirmationRequestAccepter } from './DemandePaiementConfirmationRequestAccepter';
 import type { DemandePaiementConfirmationRequestRejeter } from './DemandePaiementConfirmationRequestRejeter';
-export type DemandePaiementConfirmationRequest = (DemandePaiementConfirmationRequestAccepter | DemandePaiementConfirmationRequestRejeter);
-
+export type DemandePaiementConfirmationRequest =
+  | DemandePaiementConfirmationRequestAccepter
+  | DemandePaiementConfirmationRequestRejeter;

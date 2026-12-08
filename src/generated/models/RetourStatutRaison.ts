@@ -17,13 +17,13 @@
  *
  */
 export enum RetourStatutRaison {
-    AB03 = 'AB03',
-    AB04 = 'AB04',
-    AC06 = 'AC06',
-    AG10 = 'AG10',
-    AG11 = 'AG11',
-    AM04 = 'AM04',
-    AM09 = 'AM09',
-    FR01 = 'FR01',
-    RR04 = 'RR04',
+  AB03 = 'AB03',
+  AB04 = 'AB04',
+  AC06 = 'AC06',
+  AG10 = 'AG10',
+  AG11 = 'AG11',
+  AM04 = 'AM04',
+  AM09 = 'AM09',
+  FR01 = 'FR01',
+  RR04 = 'RR04',
 }

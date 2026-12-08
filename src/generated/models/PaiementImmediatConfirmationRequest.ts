@@ -4,5 +4,6 @@
 /* eslint-disable */
 import type { PaiementImmediatConfirmationRequestAccepter } from './PaiementImmediatConfirmationRequestAccepter';
 import type { PaiementImmediatConfirmationRequestRejeter } from './PaiementImmediatConfirmationRequestRejeter';
-export type PaiementImmediatConfirmationRequest = (PaiementImmediatConfirmationRequestAccepter | PaiementImmediatConfirmationRequestRejeter);
-
+export type PaiementImmediatConfirmationRequest =
+  | PaiementImmediatConfirmationRequestAccepter
+  | PaiementImmediatConfirmationRequestRejeter;

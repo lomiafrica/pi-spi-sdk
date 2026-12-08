@@ -15,11 +15,11 @@
  *
  */
 export enum PaiementAnnulationStatutRaison {
-    CUST = 'CUST',
-    AC04 = 'AC04',
-    ARDT = 'ARDT',
-    AG10 = 'AG10',
-    AG11 = 'AG11',
-    FR01 = 'FR01',
-    RR04 = 'RR04',
+  CUST = 'CUST',
+  AC04 = 'AC04',
+  ARDT = 'ARDT',
+  AG10 = 'AG10',
+  AG11 = 'AG11',
+  FR01 = 'FR01',
+  RR04 = 'RR04',
 }

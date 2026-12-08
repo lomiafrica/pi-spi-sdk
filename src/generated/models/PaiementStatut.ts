@@ -10,8 +10,8 @@
  *
  */
 export enum PaiementStatut {
-    INITIE = 'INITIE',
-    ENVOYE = 'ENVOYE',
-    IRREVOCABLE = 'IRREVOCABLE',
-    REJETE = 'REJETE',
+  INITIE = 'INITIE',
+  ENVOYE = 'ENVOYE',
+  IRREVOCABLE = 'IRREVOCABLE',
+  REJETE = 'REJETE',
 }

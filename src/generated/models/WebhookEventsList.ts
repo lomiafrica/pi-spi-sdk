@@ -4,15 +4,14 @@
 /* eslint-disable */
 import type { WebhookEvent } from './WebhookEvent';
 export type WebhookEventsList = {
+  /**
+   * Liste des événements notifiés
+   */
+  data: Array<WebhookEvent>;
+  meta: {
     /**
-     * Liste des événements notifiés
+     * Nombre total d'événements dans cette notification
      */
-    data: Array<WebhookEvent>;
-    meta: {
-        /**
-         * Nombre total d'événements dans cette notification
-         */
-        total: number;
-    };
+    total: number;
+  };
 };
-
