@@ -344,7 +344,7 @@ if (isValidAliasType('SHID')) {
 ## Support
 
 - **π-SPI API**: [pisfn-sandbox@bceao.int](mailto:pisfn-sandbox@bceao.int)
-- **SDK Support**: [hello@lomihq.com](mailto:hello@lomihq.com)
+- **SDK Support**: [hello@lomi.africa](mailto:hello@lomi.africa)
 - **Documentation**: [https://developers.pi-bceao.com](https://developers.pi-bceao.com)
 
 ## License
